@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-stone-200 font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-500/80 text-ink-950;
+  }
+}
+
+@layer components {
+  .gold-text {
+    @apply bg-gradient-to-r from-gold-700 via-gold-300 to-gold-600 bg-clip-text text-transparent;
+  }
+
+  .gold-line {
+    @apply h-px w-16 bg-gradient-to-r from-transparent via-gold-500 to-transparent;
+  }
+
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden
+      bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600 bg-[length:200%_auto]
+      font-semibold text-ink-950 shadow-[0_8px_30px_-6px_rgba(203,169,80,0.45)]
+      transition-all duration-300 hover:bg-right hover:shadow-[0_8px_40px_-4px_rgba(203,169,80,0.6)]
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-gold-500/40
+      font-semibold text-gold-300 transition-all duration-300
+      hover:border-gold-400 hover:bg-gold-500/10 hover:text-gold-200
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/60;
+  }
+
+  .card-dark {
+    @apply border border-gold-500/10 bg-ink-850 transition-all duration-300
+      hover:border-gold-500/30 hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)];
+  }
+
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-[0.35em] text-gold-500;
+  }
+}
+
+@layer utilities {
+  .bg-noise {
+    background-image: radial-gradient(rgba(203, 169, 80, 0.04) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
